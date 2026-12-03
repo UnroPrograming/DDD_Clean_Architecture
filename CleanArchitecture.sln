@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12217.157 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6CDC2E1B-03CF-4144-8D4D-A144D43249E1}"
 EndProject
@@ -9,22 +9,32 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "CleanArchitecture", "CleanA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanArchitecture.Domain", "src\CleanArchitecture\CleanArchitecture.Domain\CleanArchitecture.Domain.csproj", "{69E49B42-D465-4EE1-B0E4-82A9CC1B35BE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CleanArchitecture.Aplication", "CleanArchitecture.Aplication\CleanArchitecture.Aplication.csproj", "{113EDEFB-4FD7-4106-A0D5-149E7A1DD129}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
-	EndGlobalSection
-	GlobalSection(SolutionProperties) = preSolution
-		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{69E49B42-D465-4EE1-B0E4-82A9CC1B35BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{69E49B42-D465-4EE1-B0E4-82A9CC1B35BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{69E49B42-D465-4EE1-B0E4-82A9CC1B35BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{69E49B42-D465-4EE1-B0E4-82A9CC1B35BE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{113EDEFB-4FD7-4106-A0D5-149E7A1DD129}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{113EDEFB-4FD7-4106-A0D5-149E7A1DD129}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{113EDEFB-4FD7-4106-A0D5-149E7A1DD129}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{113EDEFB-4FD7-4106-A0D5-149E7A1DD129}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{42D7CF72-5DA4-425B-A624-BB4937BB8514} = {6CDC2E1B-03CF-4144-8D4D-A144D43249E1}
 		{69E49B42-D465-4EE1-B0E4-82A9CC1B35BE} = {42D7CF72-5DA4-425B-A624-BB4937BB8514}
+		{113EDEFB-4FD7-4106-A0D5-149E7A1DD129} = {42D7CF72-5DA4-425B-A624-BB4937BB8514}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0DC56454-0E9F-4DBD-BF51-573E4238C913}
 	EndGlobalSection
 EndGlobal
