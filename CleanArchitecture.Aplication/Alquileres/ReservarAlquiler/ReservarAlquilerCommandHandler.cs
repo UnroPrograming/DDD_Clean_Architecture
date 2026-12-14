@@ -1,4 +1,5 @@
-﻿using CleanArchitecture.Aplication.Abstractions.Messaging;
+﻿using CleanArchitecture.Aplication.Abstractions.Clock;
+using CleanArchitecture.Aplication.Abstractions.Messaging;
 using CleanArchitecture.Domain.Abstractions;
 using CleanArchitecture.Domain.Alquileres;
 using CleanArchitecture.Domain.Users;
@@ -17,18 +18,22 @@ namespace CleanArchitecture.Aplication.Alquileres.ReservarAlquiler
         //Deberíamos referenciarlo mediante una interfaz
         private readonly PrecioService _precioService;
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IDateTimeProvider _dateTimeProvider;
+
         public ReservarAlquilerCommandHandler(
             IUserRepository userRepository,
             IVehiculoRepository vehiculoRepository,
             IAlquilerRepository alquilerRepository,
             PrecioService precioService,
-            IUnitOfWork unitOfWork)
+            IUnitOfWork unitOfWork,
+            IDateTimeProvider dateTimeProvider)
         {
             _userRepository = userRepository;
             _vehiculoRepository = vehiculoRepository;
             _alquilerRepository = alquilerRepository;
             _precioService = precioService;
             _unitOfWork = unitOfWork;
+            _dateTimeProvider = dateTimeProvider;
         }
 
         public async Task<Result<Guid>> Handle(ReservarAlquilerCommand request, CancellationToken cancellationToken)
@@ -51,7 +56,11 @@ namespace CleanArchitecture.Aplication.Alquileres.ReservarAlquiler
                 return Result.Failure<Guid>(AlquilerErrors.Overlap);
             }
 
-            var alquiler = Alquiler.Reservar(vehiculo, user.Id, duracion, DateTime.UtcNow, _precioService);
+            var alquiler = Alquiler.Reservar(vehiculo, user.Id, duracion, _dateTimeProvider.currentDateTime, _precioService);
+            if (alquiler.IsFailure)
+            {
+                return Result.Failure<Guid>(alquiler.Error);
+            }
 
             _alquilerRepository.Add(alquiler.Value);
 
