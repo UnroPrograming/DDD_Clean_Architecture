@@ -16,7 +16,6 @@ namespace CleanArchitecture.Domain.Alquileres
             FechaCreacion = fechaCreacion;
   
         }
-
         public Guid VehiculoId { get; private set; }
         public Guid UserId { get; private set; }
 
