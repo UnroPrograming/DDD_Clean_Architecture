@@ -6,5 +6,5 @@ namespace CleanArchitecture.Aplication.Vehiculos.SearchVehiculos
     public record SearchVehiculosQuery(
         DateOnly fechaInicio,
         DateOnly fechaFinal
-    ) : IQuery<List<IReadOnlyList<VehiculoResponse>>>;
+    ) : IQuery<IReadOnlyList<VehiculoResponse>>;
 }

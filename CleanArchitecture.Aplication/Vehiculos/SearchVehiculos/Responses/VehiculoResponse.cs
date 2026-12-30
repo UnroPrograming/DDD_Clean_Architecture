@@ -4,7 +4,7 @@
     {
         public Guid Id { get; init; }
         public string? Modelo { get; init; }
-        public string? Vim { get; init; }
+        public string? Vin { get; init; }
         public decimal Precio { get; init; }
         public string? TipoMoneda { get; init; }
         public required DireccionResponse Direccion { get; set; }

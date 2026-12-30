@@ -6,5 +6,6 @@
         public string? Ciudad { get; init; }
         public string? Provincia { get; init; }
         public string? Calle { get; init; }
+        public string? Piso { get; init; }
     }
 }
